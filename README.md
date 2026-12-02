@@ -1,6 +1,6 @@
 # WinMatch
 
-WinMatch helps padel players in Taiwan book a court or find the players they need for a doubles match. A group of four can book directly. A player looking for a game can browse open matches and join a free spot.
+WinMatch helps padel players in Taiwan book a court or find the players they need for a doubles match. A group of four can book directly. A player looking for a game can browse open matches and join an available spot.
 
 **Role** Founder and product lead · **Platform** iOS · **Stage** Internal TestFlight
 
@@ -16,14 +16,15 @@ Doubles padel takes four players and a court. WinMatch gives players two ways to
 
 ## A match with one spot left
 
-A player sees a doubles match with three of four spots filled. They open the roster, choose the remaining spot and confirm the join. Once the server accepts it, the roster shows all four players and the court is confirmed.
+A player finds a doubles match with three of four spots filled. Their level falls outside the match range, so they request the last seat. The organizer approves the request, and the player pays their share. The roster shows all four players and the court is confirmed.
 
-```mermaid
-flowchart LR
-    A["Browse open matches"] --> B["See 3 of 4 spots filled"]
-    B --> C["Choose the last spot"]
-    C --> D["See the confirmed roster"]
-```
+[Watch the 23-second iPhone demo (MP4)](assets/demo/winmatch-open-match.mp4)
+
+| One spot left | Choose the open seat | Four players confirmed |
+| --- | --- | --- |
+| <img src="assets/demo/01-open-match.png" alt="The open match card shows one spot remaining" width="210"> | <img src="assets/demo/02-last-spot.png" alt="The roster shows three players and the selected open seat" width="210"> | <img src="assets/demo/03-confirmed-roster.png" alt="The full roster shows four players and the court confirmed" width="210"> |
+
+Captured on an iPhone using a Staging match and test accounts.
 
 ## What I own
 
