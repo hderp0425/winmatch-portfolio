@@ -8,13 +8,11 @@ WinMatch is an iOS-first sports platform, starting with padel court bookings and
 
 A player finds a doubles match with one spot left. Their level is outside the organizer’s range, so they request the open spot. Once the organizer approves, the player pays their share. The match now shows four players and a confirmed court.
 
-<p align="center">
-  <a href="assets/demo/01-open-match.png?raw=true"><img src="assets/demo/01-open-match.png" width="216" alt="The open match listing shows three players and one spot left."></a>
-  <a href="assets/demo/02-last-spot.png?raw=true"><img src="assets/demo/02-last-spot.png" width="216" alt="The player selects the open spot on Team B and can request to join."></a>
-  <a href="assets/demo/03-confirmed-roster.png?raw=true"><img src="assets/demo/03-confirmed-roster.png" width="216" alt="All four roster spots are filled and the court is confirmed."></a>
-</p>
+<img src="assets/demo/open-match-sequence.webp" width="760" alt="Three iPhone screens, left to right: an open match needs one more player, the last spot can be requested, and the full roster and court are confirmed.">
 
-The recording and screenshots use a Staging match and test accounts. Select a screenshot to see it at full size.
+Full-size screenshots: [Open match](assets/demo/01-open-match.png?raw=true) · [Last spot](assets/demo/02-last-spot.png?raw=true) · [Confirmed roster](assets/demo/03-confirmed-roster.png?raw=true)
+
+The recording and screenshots use a Staging match and test accounts.
 
 ## The product
 
