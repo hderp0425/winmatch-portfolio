@@ -1,4 +1,4 @@
-<h1><picture><source media="(max-width: 600px)" srcset="assets/brand/hero-mobile.png"><img src="assets/brand/hero.png" alt="WinMatch. Start with Padel. Build for Sports. Connect the Real World. An iOS-first sports platform in Taiwan."></picture></h1>
+<h1><picture><source media="(max-width: 600px)" srcset="assets/brand/hero-mobile.png"><img src="assets/brand/hero.png" alt="WinMatch. Sports technology in Taiwan. Start with Padel. Build for Sports. Connect the Real World. Connecting digital intent with real-world opportunities. iOS-first, internal TestFlight, AI-assisted development. Book a court, connect with players, join a match."></picture></h1>
 
 WinMatch is an iOS-first sports platform, starting with padel court bookings and open matches in Taiwan. Players can book a court together, find a fourth player or join a game that needs one. The app is designed for multiple venues and is currently in **internal TestFlight testing**.
 
