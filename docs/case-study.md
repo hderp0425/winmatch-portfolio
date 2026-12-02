@@ -1,29 +1,36 @@
 # WinMatch product and engineering case study
 
-[Back to the WinMatch overview](../README.md)
+[Back to the portfolio](../README.md)
 
-## Helping a group get on court
+## Designing for a group that needs one more player
 
-Padel is usually played as doubles. For a player who has three friends ready to play, the next decision is where and when to book. A player looking to fill a spot needs a different starting point. They need to see who is already playing, whether the match suits their level and whether there is still room.
+A group of four needs a court and a time. A player joining three people they may never have met needs more context. Is there room? Who’s playing? Does the match fit their level?
 
-I designed the booking and open-match flows around these two situations. The open-match list shows how many spots are filled, and the match page shows the roster before the player confirms. The confirmation screen shows the roster after the server records the join.
+I gave complete groups a direct booking flow. For open matches, I put the number of filled spots in the listing and the roster on the match screen. A player can see the open position and the level range before asking to join. The app shows the updated roster after the server records the join.
 
-| Decision | Product reason |
-| --- | --- |
-| Show the number of filled spots on the list | Players can see which matches need one more person before opening each match. |
-| Keep the roster visible before joining | Players can check the group and the match details before committing. |
-| Show confirmation after the server accepts the join | The screen reflects the recorded outcome when multiple people are trying to join. |
+**What the player sees.** In the iPhone recording, a player outside the level range requests the last spot. The request is acknowledged. Once approved, the player sees the option to pay their share. After that step, the roster shows all four players and the court is confirmed. The recording uses Staging and test accounts.
 
-## Handling two people booking the same court
+[Watch the 23-second match on iPhone (MP4)](../assets/demo/winmatch-open-match.mp4)
 
-I wanted to know what a player would see if someone else took the same court and time while they were booking. PostgreSQL enforces the reservation rule. The app uses the response to show a booking conflict so the player can choose another time.
+## When several players want the same court
 
-We tested the same court and time in Staging with 20 concurrent requests per round. In each of five rounds, one request booked the court and 19 returned the expected conflict. This was a controlled court-booking test.
+Two players can choose the same time before either finishes booking. PostgreSQL enforces the reservation rule, and the app uses the database response to tell the player when the slot has been taken.
+
+**Controlled Staging test.** In each of five rounds, 20 simultaneous requests targeted the same court and time. One reservation succeeded and the other 19 returned the expected booking conflict in every round.
+
+| Across all five rounds | Result |
+| --- | ---: |
+| Reservation requests | 100 |
+| Successful reservations | 5 |
+| Expected booking conflicts | 95 |
+| Duplicate successful reservations | 0 |
+
+This result covers competing requests for one court and time within each round of this test.
 
 ## Debugging an iOS release with AI
 
-During an iOS release, the command exited before a new build appeared in EAS. The failure message pointed at Expo's local configuration step. I checked the build list to confirm no new job had queued and ran the configuration check separately to narrow down the failure.
+An iOS build command exited before a new job appeared in Expo Application Services (EAS). I checked the build list, then ran Expo’s local configuration check on its own to see where the release had stopped.
 
-I worked with Codex to check two different stages. Expo needed the production environment marker when it evaluated the project locally. The EAS production environment also needed that marker for the cloud build. The local configuration check passed first. A separate check then showed that EAS had the database URL and public key but was still missing the marker. After restoring it, I verified the iOS submission and checked that the new build was available to internal testers in TestFlight.
+**What we found.** I worked with Codex to check where Expo read the release configuration. It needed an environment marker both locally and in the cloud build environment. The local check passed once the marker was available there. Checking EAS separately showed it was still missing in the cloud.
 
-I use different evidence for each stage of a release. A local configuration check shows the project can be read. A build record shows EAS accepted the job. An installable TestFlight build shows testers can get the release.
+**How I verified the release.** After the cloud configuration was corrected, I verified the iOS submission and checked that the new build was available to internal testers in TestFlight. A passing local check told me Expo could read the project. The EAS build record and the installable TestFlight build let me verify the rest of the release.
